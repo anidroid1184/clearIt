@@ -1,113 +1,115 @@
 <p align="center"><img src="recursos/clearit.png" width="96" alt=""></p>
 <h1 align="center">clearIt</h1>
-<p align="center">Ve en qué se va tu disco, encuentra lo que ya no usas y ponlo en orden. Para Ubuntu, escrito en Rust.</p>
+<p align="center">See where your disk space goes, find what you no longer use and put it in order. For Ubuntu, written in Rust.</p>
 
-![Mapa del disco](docs/mapa.png)
+![Disk map](docs/mapa.png)
 
-## Por qué existe
+## Why it exists
 
-Cuando el disco se llena, lo difícil no es borrar: es saber **qué** sobra sin dañar nada. `tree` y `du` muestran nombres y números; clearIt los convierte en un mapa donde se ve de una vez qué ocupa más y **hace cuánto no lo usas**.
+When a disk fills up, the hard part is not deleting: it is knowing **what** you can spare without breaking anything. `tree` and `du` show names and numbers; clearIt turns them into a map where you see at a glance what takes the most space and **how long ago you last used it**.
 
-La regla del proyecto es simple: **clearIt recomienda, tú decides.** Nada se marca solo, todo pasa primero por la papelera de Ubuntu y siempre ves la lista completa antes de confirmar.
+The rule of the project is simple: **clearIt recommends, you decide.** Nothing is selected on its own, everything goes through the Ubuntu trash first, and you always see the full list before you confirm.
 
-## Qué hace
+## What it does
 
-### Mapa
-Cada bloque es un archivo o carpeta. El tamaño es lo que ocupa de verdad en disco; el color se oscurece mientras más tiempo lleva sin uso. Al lado está el árbol de carpetas, con buscador. Doble clic para entrar y clic derecho para abrir, copiar la ruta o marcar.
+The interface is in Spanish for now, so each section below also gives the name you will see on screen.
 
-### Recomendado
-Cachés, dependencias de proyectos quietos (`node_modules`, `target`, entornos de Python), instaladores viejos, comprimidos que ya extrajiste y descargas a medias. Cada grupo dice por qué aparece y si se vuelve a crear solo. Para lo del sistema (apt, registros, snaps viejos) solo muestra la orden: clearIt nunca pide tu contraseña.
+### Map (Mapa)
+Each block is a file or a folder. Its size is the space it really takes on disk; its color gets darker the longer it has gone unused. Next to it is the folder tree, with search. Double-click to go in, and right-click to open, copy the path or select.
 
-![Recomendado](docs/recomendado.png)
+### Recommended (Recomendado)
+Caches, dependencies of idle projects (`node_modules`, `target`, Python environments), old installers, archives you already extracted and unfinished downloads. Each group says why it is there and whether it will be created again on its own. For system items (apt, logs, old snaps) it only shows the command: clearIt never asks for your password.
 
-### Olvidados
-Archivos tuyos que no has abierto ni cambiado en 3 meses, 6 meses, 1 o 2 años. Si una carpeta entera está olvidada, sale una sola vez.
+![Recommended](docs/recomendado.png)
 
-![Olvidados](docs/olvidados.png)
+### Forgotten (Olvidados)
+Your own files that you have not opened or changed in 3 months, 6 months, 1 year or 2 years. If a whole folder is forgotten, it is listed only once.
 
-### Duplicados
-Compara el contenido completo, no el nombre, y siempre deja al menos la copia más antigua al marcar las sobrantes.
+![Forgotten](docs/olvidados.png)
 
-![Duplicados](docs/duplicados.png)
+### Duplicates (Duplicados)
+Compares the full content, not the name, and always keeps at least the oldest copy when it selects the extra ones.
 
-### Ordenar
-Reparte los archivos sueltos de una carpeta (por defecto, Descargas) en subcarpetas por tipo y, si quieres, por año. Muestra el plan antes, nunca pisa un archivo y se puede deshacer.
+![Duplicates](docs/duplicados.png)
 
-![Ordenar](docs/ordenar.png)
+### Tidy up (Ordenar)
+Sorts the loose files of a folder (Downloads by default) into subfolders by type and, if you want, by year. It shows the plan first, never overwrites a file, and can be undone.
 
-### Papelera
-Restaurar o borrar para siempre, que es cuando se libera el espacio.
+![Tidy up](docs/ordenar.png)
 
-![Confirmación antes de mover](docs/confirmar.png)
+### Trash (Papelera)
+Restore, or delete for good, which is when the space is freed.
 
-## Instalar
+![Confirmation before moving](docs/confirmar.png)
 
-No necesita `sudo`; queda solo para tu usuario.
+## Install
+
+It does not need `sudo`; it is installed only for your user.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/anidroid1184/clearIt/main/instalar.sh | sh
 ```
 
-Después búscalo como **clearIt** entre tus aplicaciones. Para actualizar, repite la misma línea. Para quitarlo:
+Then look for **clearIt** among your applications. To update, run the same line again. To remove it:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/anidroid1184/clearIt/main/instalar.sh | sh -s -- quitar
 ```
 
-### En la terminal
+### In the terminal
 
 ```sh
-clearit ~/Videos          # abre la ventana en esa carpeta
-clearit --texto           # el análisis como árbol de texto, también por SSH; solo lee
+clearit ~/Videos          # opens the window in that folder
+clearit --texto           # the analysis as a text tree, also over SSH; read-only
 ```
 
-## Clonar y compilar
+## Clone and build
 
-Hace falta [Rust](https://rustup.rs) 1.95 o más reciente y las herramientas básicas de compilación.
+You need [Rust](https://rustup.rs) 1.95 or later and the basic build tools.
 
 ```sh
 sudo apt install build-essential git
 git clone https://github.com/anidroid1184/clearIt
 cd clearIt
-cargo run --release       # compilar y abrir
-cargo test                # pruebas del motor, en carpetas temporales
-./empaquetar.sh           # deja el instalable en dist/
+cargo run --release       # build and open
+cargo test                # engine tests, in temporary folders
+./empaquetar.sh           # leaves the installable package in dist/
 ```
 
-Para instalar lo que acabas de empaquetar: descomprime `dist/clearit-linux-*.tar.gz` y ejecuta `./instalar.sh` ahí dentro.
+To install what you just packaged, extract `dist/clearit-linux-*.tar.gz` and run `./instalar.sh` inside it.
 
-## Cómo cuida tus archivos
+## How it takes care of your files
 
-- **No toca** archivos del sistema, tus carpetas principales (Documentos, Imágenes…), configuración, claves, perfiles de aplicaciones ni el interior de `.git`.
-- **Vuelve a revisar** cada elemento justo antes de moverlo. Si cambió desde el análisis, lo deja quieto y te dice por qué.
-- **Avisa** si lo que marcaste tiene un proyecto git o si se irían todas las copias de un archivo.
-- **No deja huella al leer**: compara duplicados sin alterar la fecha de último acceso.
-- **No usa internet** y no envía nada.
+- **It does not touch** system files, your main folders (Documents, Pictures…), settings, keys, application profiles or the inside of `.git`.
+- **It checks again** each item right before moving it. If it changed since the analysis, clearIt leaves it alone and tells you why.
+- **It warns you** if your selection contains a git project or if every copy of a file would go.
+- **It leaves no trace when reading**: it compares duplicates without changing the last access date.
+- **It does not use the internet** and sends nothing.
 
-### Qué tan confiable es "sin uso"
+### How reliable is "unused"
 
-El último uso es la fecha más reciente entre abrir, modificar y crear el archivo. Ubuntu anota la de abrir con cierta pereza (como mucho una vez al día), suficiente para hablar de meses. Una copia de seguridad o un antivirus también cuentan como abrir. Si el disco está montado con `noatime`, esa fecha no existe y clearIt lo advierte en pantalla.
+The last use is the most recent date among opening, modifying and creating the file. Ubuntu records the opening date somewhat lazily (at most once a day), which is enough to talk about months. A backup or an antivirus also counts as opening. If the disk is mounted with `noatime`, that date does not exist and clearIt says so on screen.
 
-## Cómo está hecho
+## How it is made
 
-| Archivo | Qué contiene |
+| File | What it contains |
 |---|---|
-| `src/escaneo.rs` | Recorrido del disco en paralelo y árbol compacto en memoria |
-| `src/reglas.rs` | Recomendaciones y olvidados |
-| `src/duplicados.rs` | Comparación por tamaño, comienzo y contenido completo (BLAKE3) |
-| `src/limpieza.rs` | Rutas protegidas y papelera: lo único que quita archivos |
-| `src/organizar.rs` | Plan de orden, movimiento sin pisar y deshacer |
-| `src/mapa.rs` | Reparto de los bloques del mapa |
-| `src/ui/` | La ventana, con [egui](https://github.com/emilk/egui) |
+| `src/escaneo.rs` | Parallel disk scan and a compact tree in memory |
+| `src/reglas.rs` | Recommendations and forgotten files |
+| `src/duplicados.rs` | Comparison by size, beginning and full content (BLAKE3) |
+| `src/limpieza.rs` | Protected paths and trash: the only part that removes files |
+| `src/organizar.rs` | Tidy-up plan, moving without overwriting, and undo |
+| `src/mapa.rs` | Layout of the map blocks |
+| `src/ui/` | The window, with [egui](https://github.com/emilk/egui) |
 
-## Planes
+## Roadmap
 
-- Ver el cambio entre un análisis y otro: qué creció esta semana.
-- Vista previa de imágenes y PDF antes de decidir.
-- Reglas propias para Ordenar, por ejemplo "las facturas van a Documentos/Facturas".
-- Seguir trabajando el diseño, sobre todo el movimiento al entrar a una carpeta del mapa.
-- Paquete `.deb` y versión en inglés.
+- See what changed between two analyses: what grew this week.
+- Preview images and PDFs before deciding.
+- Your own rules for tidying up, for example "invoices go to Documents/Invoices".
+- Keep working on the design, especially the motion when you enter a folder of the map.
+- A `.deb` package and an English version of the app.
 
-## Licencia
+## License
 
-[MIT](LICENSE). La letra [Inter](https://github.com/rsms/inter) usa la [OFL](recursos/fuentes/OFL.txt) y los iconos son de [Phosphor](https://phosphoricons.com) (MIT).
+[MIT](LICENSE). The [Inter](https://github.com/rsms/inter) typeface uses the [OFL](recursos/fuentes/OFL.txt) and the icons are from [Phosphor](https://phosphoricons.com) (MIT).
