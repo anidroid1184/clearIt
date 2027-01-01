@@ -1,0 +1,52 @@
+name: Compilar
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  compilar:
+    strategy:
+      matrix:
+        # 22.04 para que el programa también abra en versiones de Ubuntu anteriores a la 24.04.
+        sistema: [ubuntu-22.04, ubuntu-22.04-arm]
+    runs-on: ${{ matrix.sistema }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component clippy && rustup default stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: ${{ matrix.sistema }}-${{ hashFiles('Cargo.lock') }}
+      - run: cargo test --locked
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: ./empaquetar.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.sistema }}
+          path: dist/*
+  publicar:
+    if: github.event_name == 'push'
+    needs: compilar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: d
+          merge-multiple: true
+      - name: Dejar los paquetes en la rama descargas
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd d
+          echo "Paquetes compilados desde main (${GITHUB_SHA})." > LEEME.txt
+          git init -qb descargas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Paquetes de ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" descargas

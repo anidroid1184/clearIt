@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=clearIt
+GenericName=Organizador de disco
+Comment=Ve en qué se va tu disco y libera espacio
+Comment[en]=See what fills your disk and free up space
+Exec=clearit %f
+Icon=clearit
+Terminal=false
+Categories=Utility;System;
+MimeType=inode/directory;
+Keywords=clearit;disco;espacio;limpiar;duplicados;organizar;disk;
+StartupWMClass=clearit

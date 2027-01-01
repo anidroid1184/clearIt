@@ -1,0 +1,30 @@
+[package]
+name = "clearit"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+description = "Ve en qué se va tu disco, encuentra lo que ya no usas y ordénalo. Para Ubuntu."
+repository = "https://github.com/anidroid1184/clearIt"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "glow", "wayland", "x11"] }
+egui-phosphor = "0.15"
+rayon = "1.12"
+blake3 = "1.8"
+trash = { version = "5.4", default-features = false, features = ["freedesktop", "jiff"] }
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rfd = { version = "0.17", default-features = false, features = ["xdg-portal"] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+strip = true
+codegen-units = 4
