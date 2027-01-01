@@ -1,0 +1,18 @@
+# Notices that do not stop a change. Each one expires, so that somebody looks at it again.
+# These three are not vulnerabilities: the crates moved into zbus 6, which the accessibility
+# library of the interface (accesskit) does not use yet.
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0370"
+ignoreUntil = 2027-07-01
+reason = "Unmaintained crate (zvariant), no vulnerability"
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0371"
+ignoreUntil = 2027-07-01
+reason = "Unmaintained crate (zbus_names), no vulnerability"
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0372"
+ignoreUntil = 2027-07-01
+reason = "Unmaintained crate (zvariant_derive), no vulnerability"
