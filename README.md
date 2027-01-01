@@ -102,6 +102,10 @@ The last use is the most recent date among opening, modifying and creating the f
 | `src/mapa.rs` | Layout of the map blocks |
 | `src/ui/` | The window, with [egui](https://github.com/emilk/egui) |
 
+## Contributing and security
+
+Every change goes through a pull request with automatic checks: commit messages, versions, secrets, vulnerable packages and code analysis. [CONTRIBUTING.md](CONTRIBUTING.md) explains the rules and [SECURITY.md](SECURITY.md) how to report a vulnerability.
+
 ## Roadmap
 
 - See what changed between two analyses: what grew this week.
